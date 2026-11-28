@@ -65,6 +65,17 @@
             color: var(--accent);
         }
 
+        .cart-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
         .hero {
             background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
             height: 60vh;
@@ -116,14 +127,11 @@
             overflow: hidden;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
             transition: var(--transition);
+            display: flex;
+            flex-direction: column;
         }
 
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-        }
-
-        .product-img {
+        .product-media {
             height: 380px;
             width: 100%;
             object-fit: cover;
@@ -132,6 +140,10 @@
         .product-info {
             padding: 20px;
             text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .product-title {
@@ -147,22 +159,98 @@
             margin-bottom: 15px;
         }
 
-        .buy-btn {
-            display: inline-block;
-            background: transparent;
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            padding: 8px 20px;
-            text-decoration: none;
+        .btn-cart {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
             text-transform: uppercase;
             font-size: 0.85rem;
             letter-spacing: 1px;
             transition: var(--transition);
+            width: 100%;
+            border-radius: 4px;
         }
 
-        .buy-btn:hover {
-            background: var(--primary);
+        .btn-cart:hover {
+            background: var(--accent);
+        }
+
+        /* Modal for Cart & Checkout */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 8px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .checkout-btn {
+            background: var(--accent);
             color: var(--white);
+            border: none;
+            padding: 12px;
+            width: 100%;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        .close-modal {
+            background: #ccc;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: 10px;
+            width: 100%;
         }
 
         footer {
@@ -171,12 +259,6 @@
             text-align: center;
             padding: 40px 20px;
             margin-top: 60px;
-        }
-
-        footer p {
-            font-family: 'Segoe UI', sans-serif;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
         }
     </style>
 </head>
@@ -189,6 +271,7 @@
     <header>
         <nav>
             <div class="logo">Jannat <span>Boutique</span></div>
+            <button class="cart-btn" onclick="toggleCart()">Cart (<span id="cartCount">0</span>)</button>
         </nav>
     </header>
 
@@ -198,39 +281,65 @@
     </section>
 
     <div class="container">
-        <h2 class="section-title">New Collection</h2>
-        <div class="products-grid">
+        <h2 class="section-title">Exclusive Collection</h2>
+        <div class="products-grid" id="productsGrid">
+            <!-- Yahan aap apne products add karenge -->
             
-            <!-- Product 1 -->
+            <!-- Product 1 (Image wali example) -->
             <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" alt="Pakistani Dress" class="product-img">
+                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" alt="Pakistani Suit" class="product-media">
                 <div class="product-info">
-                    <h3 class="product-title">Royal Velvet Chandelier Suit</h3>
-                    <div class="product-price">€195.00</div>
-                    <a href="#" class="buy-btn">Order on WhatsApp</a>
+                    <div>
+                        <h3 class="product-title">Royal Velvet Chandelier Suit</h3>
+                        <div class="product-price">€195.00</div>
+                    </div>
+                    <button class="btn-cart" onclick="addToCart('Royal Velvet Chandelier Suit', 195.00)">Add to Cart</button>
                 </div>
             </div>
 
-            <!-- Product 2 -->
+            <!-- Product 2 (Video wali example - Aap video ka direct link ya YouTube embed de sakte hain) -->
             <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80" alt="Pakistani Dress" class="product-img">
+                <video src="https://assets.mixkit.co/videos/preview/mixkit-model-posing-in-a-studio-41982-large.mp4" class="product-media" autoplay muted loop playsinline></video>
                 <div class="product-info">
-                    <h3 class="product-title">Pastel Organza Masterpiece</h3>
-                    <div class="product-price">€240.00</div>
-                    <a href="#" class="buy-btn">Order on WhatsApp</a>
+                    <div>
+                        <h3 class="product-title">Zardozi Festive Formals (Video)</h3>
+                        <div class="product-price">€240.00</div>
+                    </div>
+                    <button class="btn-cart" onclick="addToCart('Zardozi Festive Formals', 240.00)">Add to Cart</button>
                 </div>
             </div>
 
-            <!-- Product 3 -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=80" alt="Pakistani Dress" class="product-img">
-                <div class="product-info">
-                    <h3 class="product-title">Zardozi Festive Formals</h3>
-                    <div class="product-price">€175.00</div>
-                    <a href="#" class="buy-btn">Order on WhatsApp</a>
-                </div>
+        </div>
+    </div>
+
+    <!-- Cart & Checkout Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <h2>Aapki Shopping Cart</h2>
+            <div id="cartItemsList"></div>
+            <h3 id="cartTotal" style="margin: 20px 0; text-align: right;">Total: €0.00</h3>
+            
+            <div id="checkoutFormSection" style="display:none;">
+                <h3 style="margin-bottom: 15px; border-top: 1px solid #eee; padding-top: 15px;">Shipping & Checkout Details</h3>
+                <form id="orderForm" onsubmit="submitOrder(event)">
+                    <div class="form-group">
+                        <label>Poora Naam</label>
+                        <input type="text" id="custName" required placeholder="Aapka Naam">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address (Jahan order ki detail aaye gi)</label>
+                        <input type="email" id="custEmail" required placeholder="your-email@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Address (European Address)</label>
+                        <textarea id="custAddress" required placeholder="Street, City, Country, Postal Code"></textarea>
+                    </div>
+                    <button type="submit" class="checkout-btn">Order Confirm Karein</button>
+                </form>
             </div>
 
+            <button class="checkout-btn" id="proceedBtn" onclick="showCheckoutForm()">Checkout Karein</button>
+            <button class="close-modal" onclick="toggleCart()">Band Karein</button>
         </div>
     </div>
 
@@ -238,5 +347,76 @@
         <p>&copy; 2026 Jannat Collection Boutique. All rights reserved.</p>
     </footer>
 
+    <script>
+        let cart = [];
+
+        function addToCart(title, price) {
+            cart.push({ title, price });
+            document.getElementById('cartCount').innerText = cart.length;
+            alert(title + ' cart mein add ho gaya hai!');
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+            renderCartItems();
+        }
+
+        function renderCartItems() {
+            const list = document.getElementById('cartItemsList');
+            list.innerHTML = '';
+            let total = 0;
+
+            if(cart.length === 0) {
+                list.innerHTML = '<p>Aapki cart khali hai.</p>';
+                document.getElementById('proceedBtn').style.display = 'none';
+                document.getElementById('checkoutFormSection').style.display = 'none';
+                document.getElementById('cartTotal').innerText = 'Total: €0.00';
+                return;
+            }
+
+            document.getElementById('proceedBtn').style.display = 'block';
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                list.innerHTML += `
+                    <div class="cart-item">
+                        <span>${item.title}</span>
+                        <span>€${item.price.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+
+            document.getElementById('cartTotal').innerText = 'Total: €' + total.toFixed(2);
+        }
+
+        function showCheckoutForm() {
+            document.getElementById('checkoutFormSection').style.display = 'block';
+            document.getElementById('proceedBtn').style.display = 'none';
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+            const name = document.getElementById('custName').value;
+            const email = document.getElementById('custEmail').value;
+            const address = document.getElementById('custAddress').value;
+
+            let orderSummary = "Naya Order Mila Hai!\n\nCustomer Naam: " + name + "\nEmail: " + email + "\nAddress: " + address + "\n\nItems:\n";
+            let total = 0;
+            cart.forEach(item => {
+                orderSummary += "- " + item.title + " (€" + item.price + ")\n";
+                total += item.price;
+            });
+            orderSummary += "\nTotal Amount: €" + total.toFixed(2);
+
+            // Yeh aapko seedha aapke Gmail par order bhejne ke liye mailto link banayega
+            window.location.href = `mailto:YOUR_GMAIL@gmail.com?subject=New Order from Jannat Boutique&body=${encodeURIComponent(orderSummary)}`;
+            
+            alert('Aapka order process ho gaya hai! Gmail khul raha hai jahan se order send ho jayega.');
+            cart = [];
+            document.getElementById('cartCount').innerText = 0;
+            toggleCart();
+        }
+    </script>
 </body>
 </html>
