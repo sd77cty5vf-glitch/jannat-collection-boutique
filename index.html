@@ -100,54 +100,6 @@
             padding: 0 20px;
         }
 
-        /* Admin Panel to Add Products Live */
-        .admin-panel {
-            background: var(--white);
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            margin-bottom: 40px;
-        }
-
-        .admin-panel h3 {
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
-        }
-
-        .form-control {
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-size: 0.95rem;
-            font-family: 'Segoe UI', sans-serif;
-        }
-
-        .btn-add {
-            background-color: var(--primary);
-            color: var(--white);
-            border: none;
-            padding: 10px 20px;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: bold;
-            transition: var(--transition);
-            border-radius: 4px;
-        }
-
-        .btn-add:hover {
-            background-color: var(--accent);
-        }
-
         .section-title {
             text-align: center;
             font-size: 2.2rem;
@@ -199,36 +151,21 @@
             margin-bottom: 15px;
         }
 
-        .card-actions {
-            display: flex;
-            gap: 10px;
-        }
-
         .btn-cart {
             background: var(--primary);
             color: var(--white);
             border: none;
-            padding: 10px;
+            padding: 10px 20px;
             cursor: pointer;
             text-transform: uppercase;
             font-size: 0.85rem;
             letter-spacing: 1px;
-            flex-grow: 1;
+            width: 100%;
             border-radius: 4px;
         }
 
         .btn-cart:hover {
             background: var(--accent);
-        }
-
-        .delete-btn {
-            background: #ff4d4d;
-            border: none;
-            color: white;
-            padding: 10px 15px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            border-radius: 4px;
         }
 
         /* Modal for Cart & Checkout */
@@ -329,20 +266,33 @@
     </section>
 
     <div class="container">
-        <!-- Live Product Management Panel -->
-        <div class="admin-panel">
-            <h3>Add New Product (Image or Video)</h3>
-            <div class="form-grid">
-                <input type="text" id="pTitle" class="form-control" placeholder="Product Name (e.g. Velvet Suit)">
-                <input type="number" id="pPrice" class="form-control" placeholder="Price in Euro (€, e.g. 150)">
-                <input type="text" id="pMedia" class="form-control" placeholder="Image or Video URL">
-                <button class="btn-add" onclick="addProduct()">Add Product</button>
-            </div>
-        </div>
-
         <h2 class="section-title">Exclusive Collection</h2>
         <div class="products-grid" id="productsGrid">
-            <!-- Dynamic products will load here -->
+            
+            <!-- PRODUCT 1: Replace image link and title/price with your own dress details -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" alt="Pakistani Dress" class="product-media">
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-title">Pakistani Embroidered Suit</h3>
+                        <div class="product-price">€180.00</div>
+                    </div>
+                    <button class="btn-cart" onclick="addToCart('Pakistani Embroidered Suit', 180.00)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 2: Replace image link and title/price with your second dress -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80" alt="Pakistani Dress" class="product-media">
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-title">Luxury Organza Masterpiece</h3>
+                        <div class="product-price">€220.00</div>
+                    </div>
+                    <button class="btn-cart" onclick="addToCart('Luxury Organza Masterpiece', 220.00)">Add to Cart</button>
+                </div>
+            </div>
+
         </div>
     </div>
 
@@ -382,75 +332,12 @@
     </footer>
 
     <script>
-        let products = JSON.parse(localStorage.getItem('jannat_products')) || [];
         let cart = [];
 
-        function renderProducts() {
-            const grid = document.getElementById('productsGrid');
-            grid.innerHTML = '';
-
-            if(products.length === 0) {
-                grid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color:#777;">No products added yet. Use the panel above to add your dresses!</p>';
-                return;
-            }
-
-            products.forEach((p, index) => {
-                let mediaElement = '';
-                // Check if the URL is a video format or image
-                if(p.media.includes('.mp4') || p.media.includes('video')) {
-                    mediaElement = `<video src="${p.media}" class="product-media" controls autoplay muted loop playsinline></video>`;
-                } else {
-                    mediaElement = `<img src="${p.media}" alt="${p.title}" class="product-media" onerror="this.src='https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80'">`;
-                }
-
-                grid.innerHTML += `
-                    <div class="product-card">
-                        ${mediaElement}
-                        <div class="product-info">
-                            <div>
-                                <h3 class="product-title">${p.title}</h3>
-                                <div class="product-price">€${Number(p.price).toFixed(2)}</div>
-                            </div>
-                            <div class="card-actions">
-                                <button class="btn-cart" onclick="addToCart('${p.title}', ${p.price})">Add to Cart</button>
-                                <button class="delete-btn" onclick="deleteProduct(${index})">Delete</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        function addProduct() {
-            const title = document.getElementById('pTitle').value.trim();
-            const price = document.getElementById('pPrice').value.trim();
-            const media = document.getElementById('pMedia').value.trim();
-
-            if(!title || !price || !media) {
-                alert('Please fill in all product fields!');
-                return;
-            }
-
-            products.push({ title, price, media });
-            localStorage.setItem('jannat_products', JSON.stringify(products));
-
-            document.getElementById('pTitle').value = '';
-            document.getElementById('pPrice').value = '';
-            document.getElementById('pMedia').value = '';
-
-            renderProducts();
-        }
-
-        function deleteProduct(index) {
-            products.splice(index, 1);
-            localStorage.setItem('jannat_products', JSON.stringify(products));
-            renderProducts();
-        }
-
         function addToCart(title, price) {
-            cart.push({ title, price: Number(price) });
+            cart.push({ title, price });
             document.getElementById('cartCount').innerText = cart.length;
-            alert(title + ' added to cart successfully!');
+            alert(title + ' added to cart!');
         }
 
         function toggleCart() {
@@ -498,7 +385,7 @@
             const email = document.getElementById('custEmail').value;
             const address = document.getElementById('custAddress').value;
 
-            let orderSummary = "New Order Received from Jannat Boutique!\n\nCustomer Name: " + name + "\nEmail: " + email + "\nAddress: " + address + "\n\nItems Ordered:\n";
+            let orderSummary = "New Order Received from Jannat Collection Boutique!\n\nCustomer Name: " + name + "\nEmail: " + email + "\nAddress: " + address + "\n\nItems Ordered:\n";
             let total = 0;
             cart.forEach(item => {
                 orderSummary += "- " + item.title + " (€" + item.price.toFixed(2) + ")\n";
@@ -508,13 +395,11 @@
 
             window.location.href = `mailto:mujahidfaiza238@gmail.com?subject=New Order from Jannat Boutique&body=` + encodeURIComponent(orderSummary);
             
-            alert('Order placed successfully! Opening your mail client to send details.');
+            alert('Order placed successfully! Opening your mail client.');
             cart = [];
             document.getElementById('cartCount').innerText = 0;
             toggleCart();
         }
-
-        renderProducts();
     </script>
 </body>
 </html>
