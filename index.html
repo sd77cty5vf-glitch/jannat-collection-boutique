@@ -78,7 +78,7 @@
 
         .hero {
             background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
-            height: 60vh;
+            height: 50vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -89,16 +89,9 @@
         }
 
         .hero h1 {
-            font-size: 2.8rem;
+            font-size: 2.5rem;
             margin-bottom: 15px;
             letter-spacing: 2px;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            margin-bottom: 25px;
-            max-width: 600px;
-            font-family: 'Segoe UI', sans-serif;
         }
 
         .container {
@@ -126,7 +119,6 @@
             border-radius: 8px;
             overflow: hidden;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            transition: var(--transition);
             display: flex;
             flex-direction: column;
         }
@@ -168,7 +160,6 @@
             text-transform: uppercase;
             font-size: 0.85rem;
             letter-spacing: 1px;
-            transition: var(--transition);
             width: 100%;
             border-radius: 4px;
         }
@@ -177,7 +168,6 @@
             background: var(--accent);
         }
 
-        /* Modal for Cart & Checkout */
         .modal {
             display: none;
             position: fixed;
@@ -198,11 +188,6 @@
             overflow-y: auto;
         }
 
-        .modal-content h2 {
-            margin-bottom: 20px;
-            font-size: 1.5rem;
-        }
-
         .cart-item {
             display: flex;
             justify-content: space-between;
@@ -219,7 +204,6 @@
         .form-group label {
             display: block;
             margin-bottom: 5px;
-            font-size: 0.9rem;
             font-weight: 600;
         }
 
@@ -257,15 +241,15 @@
             background-color: var(--primary);
             color: var(--white);
             text-align: center;
-            padding: 40px 20px;
-            margin-top: 60px;
+            padding: 30px 20px;
+            margin-top: 50px;
         }
     </style>
 </head>
 <body>
 
     <div class="top-bar">
-        Express Worldwide Shipping to Europe & UK | Luxury Pakistani Fashion
+        Express Worldwide Shipping to Europe | Luxury Pakistani Fashion
     </div>
 
     <header>
@@ -277,35 +261,22 @@
 
     <section class="hero">
         <h1>Jannat Collection Boutique</h1>
-        <p>Exquisite luxury Pakistani fashion storefront curated specially for Europe.</p>
+        <p>Exquisite luxury Pakistani fashion storefront curated for Europe.</p>
     </section>
 
     <div class="container">
-        <h2 class="section-title">Exclusive Collection</h2>
+        <h2 class="section-title">Our Collection</h2>
         <div class="products-grid" id="productsGrid">
-            <!-- Yahan aap apne products add karenge -->
             
-            <!-- Product 1 (Image wali example) -->
+            <!-- APNA PRODUCT YAHAN ADD KAREIN -->
             <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" alt="Pakistani Suit" class="product-media">
+                <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80" alt="Product Image" class="product-media">
                 <div class="product-info">
                     <div>
-                        <h3 class="product-title">Royal Velvet Chandelier Suit</h3>
-                        <div class="product-price">€195.00</div>
+                        <h3 class="product-title">Royal Velvet Suit</h3>
+                        <div class="product-price">€180.00</div>
                     </div>
-                    <button class="btn-cart" onclick="addToCart('Royal Velvet Chandelier Suit', 195.00)">Add to Cart</button>
-                </div>
-            </div>
-
-            <!-- Product 2 (Video wali example - Aap video ka direct link ya YouTube embed de sakte hain) -->
-            <div class="product-card">
-                <video src="https://assets.mixkit.co/videos/preview/mixkit-model-posing-in-a-studio-41982-large.mp4" class="product-media" autoplay muted loop playsinline></video>
-                <div class="product-info">
-                    <div>
-                        <h3 class="product-title">Zardozi Festive Formals (Video)</h3>
-                        <div class="product-price">€240.00</div>
-                    </div>
-                    <button class="btn-cart" onclick="addToCart('Zardozi Festive Formals', 240.00)">Add to Cart</button>
+                    <button class="btn-cart" onclick="addToCart('Royal Velvet Suit', 180.00)">Add to Cart</button>
                 </div>
             </div>
 
@@ -327,12 +298,12 @@
                         <input type="text" id="custName" required placeholder="Aapka Naam">
                     </div>
                     <div class="form-group">
-                        <label>Email Address (Jahan order ki detail aaye gi)</label>
+                        <label>Email Address</label>
                         <input type="email" id="custEmail" required placeholder="your-email@gmail.com">
                     </div>
                     <div class="form-group">
-                        <label>Delivery Address (European Address)</label>
-                        <textarea id="custAddress" required placeholder="Street, City, Country, Postal Code"></textarea>
+                        <label>Delivery Address</label>
+                        <textarea id="custAddress" required placeholder="European Address"></textarea>
                     </div>
                     <button type="submit" class="checkout-btn">Order Confirm Karein</button>
                 </form>
@@ -403,16 +374,16 @@
 
             let orderSummary = "Naya Order Mila Hai!\n\nCustomer Naam: " + name + "\nEmail: " + email + "\nAddress: " + address + "\n\nItems:\n";
             let total = 0;
+            cart.items_total = 0;
             cart.forEach(item => {
                 orderSummary += "- " + item.title + " (€" + item.price + ")\n";
                 total += item.price;
             });
             orderSummary += "\nTotal Amount: €" + total.toFixed(2);
 
-            // Yeh aapko seedha aapke Gmail par order bhejne ke liye mailto link banayega
-            window.location.href = `mailto:YOUR_GMAIL@gmail.com?subject=New Order from Jannat Boutique&body=${encodeURIComponent(orderSummary)}`;
+            window.location.href = `mailto:mujahidfaiza238@gmail.com?subject=New Order from Jannat Boutique&body=${encodeURIComponent(orderSummary)}`;
             
-            alert('Aapka order process ho gaya hai! Gmail khul raha hai jahan se order send ho jayega.');
+            alert('Aapka order process ho gaya hai! Gmail khul raha hai.');
             cart = [];
             document.getElementById('cartCount').innerText = 0;
             toggleCart();
