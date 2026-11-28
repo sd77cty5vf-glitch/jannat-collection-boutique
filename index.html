@@ -69,7 +69,7 @@
             background: var(--primary);
             color: var(--white);
             border: none;
-            padding: 8px 16px;
+            padding: 10px 18px;
             border-radius: 4px;
             cursor: pointer;
             font-size: 0.9rem;
@@ -77,21 +77,22 @@
         }
 
         .hero {
-            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
-            height: 50vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
+            background-color: var(--primary);
             color: var(--white);
-            padding: 0 20px;
+            padding: 60px 20px;
+            text-align: center;
         }
 
         .hero h1 {
-            font-size: 2.8rem;
-            margin-bottom: 15px;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
             letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: #cccccc;
+            font-family: 'Segoe UI', sans-serif;
         }
 
         .container {
@@ -100,9 +101,60 @@
             padding: 0 20px;
         }
 
+        /* Product Upload Panel */
+        .admin-panel {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            border-top: 3px solid var(--accent);
+        }
+
+        .admin-panel h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            align-items: center;
+        }
+
+        .form-control {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-family: 'Segoe UI', sans-serif;
+            width: 100%;
+        }
+
+        .btn-add {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+            transition: var(--transition);
+            border-radius: 4px;
+        }
+
+        .btn-add:hover {
+            background-color: var(--accent);
+        }
+
         .section-title {
             text-align: center;
-            font-size: 2.2rem;
+            font-size: 2rem;
             margin-bottom: 30px;
             letter-spacing: 1px;
             text-transform: uppercase;
@@ -127,6 +179,7 @@
             height: 380px;
             width: 100%;
             object-fit: cover;
+            background: #000;
         }
 
         .product-info {
@@ -141,26 +194,38 @@
         .product-title {
             font-size: 1.2rem;
             font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #666;
             margin-bottom: 10px;
+            font-family: 'Segoe UI', sans-serif;
         }
 
         .product-price {
             color: var(--accent);
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             font-weight: bold;
             margin-bottom: 15px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
         }
 
         .btn-cart {
             background: var(--primary);
             color: var(--white);
             border: none;
-            padding: 10px 20px;
+            padding: 10px;
             cursor: pointer;
             text-transform: uppercase;
             font-size: 0.85rem;
             letter-spacing: 1px;
-            width: 100%;
+            flex-grow: 1;
             border-radius: 4px;
         }
 
@@ -168,12 +233,22 @@
             background: var(--accent);
         }
 
+        .delete-btn {
+            background: #d9534f;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            border-radius: 4px;
+        }
+
         /* Modal for Cart & Checkout */
         .modal {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0,0,0,0.6);
             z-index: 2000;
             justify-content: center;
             align-items: center;
@@ -193,19 +268,22 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
+            padding-bottom: 8px;
+            font-family: 'Segoe UI', sans-serif;
         }
 
         .form-group {
             margin-bottom: 15px;
+            font-family: 'Segoe UI', sans-serif;
         }
 
         .form-group label {
             display: block;
             margin-bottom: 5px;
             font-weight: 600;
+            font-size: 0.9rem;
         }
 
         .form-group input, .form-group textarea {
@@ -231,7 +309,7 @@
         .close-modal {
             background: #ccc;
             border: none;
-            padding: 8px 15px;
+            padding: 10px;
             cursor: pointer;
             border-radius: 4px;
             margin-top: 10px;
@@ -243,82 +321,81 @@
             color: var(--white);
             text-align: center;
             padding: 30px 20px;
-            margin-top: 50px;
+            margin-top: 60px;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
 
     <div class="top-bar">
-        Express Worldwide Shipping to Europe & UK | Luxury Pakistani Fashion
+        Luxury Pakistani Couture & Designer Wear | Shipping Across Europe
     </div>
 
     <header>
         <nav>
-            <div class="logo">Jannat <span>Boutique</span></div>
+            <div class="logo">Jannat <span>Collection</span></div>
             <button class="cart-btn" onclick="toggleCart()">Cart (<span id="cartCount">0</span>)</button>
         </nav>
     </header>
 
     <section class="hero">
         <h1>Jannat Collection Boutique</h1>
-        <p>Exquisite luxury Pakistani fashion storefront curated for Europe.</p>
+        <p>Authentic Pakistani Designer Dresses in Europe</p>
     </section>
 
     <div class="container">
-        <h2 class="section-title">Exclusive Collection</h2>
+        <!-- Upload Your Own Products Here -->
+        <div class="admin-panel">
+            <h3>Upload Your Dress (Photo or Video)</h3>
+            <div class="form-grid">
+                <input type="text" id="pTitle" class="form-control" placeholder="Dress Name">
+                <input type="text" id="pDesc" class="form-control" placeholder="Details (Fabric, Size, Color)">
+                <input type="number" id="pPrice" class="form-control" step="0.01" placeholder="Price in Euro (€)">
+                <input type="file" id="pFile" class="form-control" accept="image/*,video/*">
+                <button class="btn-add" onclick="uploadProduct()">Add to Store</button>
+            </div>
+        </div>
+
+        <h2 class="section-title">Collection</h2>
         <div class="products-grid" id="productsGrid">
-            
-            <!-- PRODUCT 1: Replace image link and title/price with your own dress details -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" alt="Pakistani Dress" class="product-media">
-                <div class="product-info">
-                    <div>
-                        <h3 class="product-title">Pakistani Embroidered Suit</h3>
-                        <div class="product-price">€180.00</div>
-                    </div>
-                    <button class="btn-cart" onclick="addToCart('Pakistani Embroidered Suit', 180.00)">Add to Cart</button>
-                </div>
-            </div>
-
-            <!-- PRODUCT 2: Replace image link and title/price with your second dress -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80" alt="Pakistani Dress" class="product-media">
-                <div class="product-info">
-                    <div>
-                        <h3 class="product-title">Luxury Organza Masterpiece</h3>
-                        <div class="product-price">€220.00</div>
-                    </div>
-                    <button class="btn-cart" onclick="addToCart('Luxury Organza Masterpiece', 220.00)">Add to Cart</button>
-                </div>
-            </div>
-
+            <!-- Zero sample products. Only your uploaded items appear here. -->
         </div>
     </div>
 
-    <!-- Cart & Checkout Modal -->
+    <!-- Cart & Direct Email Checkout Modal -->
     <div class="modal" id="cartModal">
         <div class="modal-content">
-            <h2>Your Shopping Cart</h2>
+            <h2>Shopping Cart</h2>
             <div id="cartItemsList"></div>
             <h3 id="cartTotal" style="margin: 20px 0; text-align: right;">Total: €0.00</h3>
             
             <div id="checkoutFormSection" style="display:none;">
-                <h3 style="margin-bottom: 15px; border-top: 1px solid #eee; padding-top: 15px;">Shipping & Checkout Details</h3>
-                <form id="orderForm" onsubmit="submitOrder(event)">
+                <h3 style="margin-bottom: 15px; border-top: 1px solid #eee; padding-top: 15px;">Customer Delivery Details</h3>
+                <form action="https://formsubmit.co/mujahidfaiza238@gmail.com" method="POST" onsubmit="prepareOrderData()">
+                    <!-- FormSubmit Configuration -->
+                    <input type="hidden" name="_subject" value="New Order - Jannat Collection Boutique">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="Order_Details" id="hiddenOrderDetails">
+
                     <div class="form-group">
                         <label>Full Name</label>
-                        <input type="text" id="custName" required placeholder="Your Full Name">
+                        <input type="text" name="Customer_Name" required placeholder="Enter full name">
                     </div>
                     <div class="form-group">
                         <label>Email Address</label>
-                        <input type="email" id="custEmail" required placeholder="your-email@gmail.com">
+                        <input type="email" name="Customer_Email" required placeholder="Enter email address">
                     </div>
                     <div class="form-group">
-                        <label>European Delivery Address</label>
-                        <textarea id="custAddress" required placeholder="Street, City, Postal Code, Country"></textarea>
+                        <label>Phone / WhatsApp Number</label>
+                        <input type="text" name="Phone_Number" required placeholder="+31 / +49 / +33 ...">
                     </div>
-                    <button type="submit" class="checkout-btn">Confirm Order</button>
+                    <div class="form-group">
+                        <label>Full Delivery Address (Europe)</label>
+                        <textarea name="Delivery_Address" required placeholder="Street, House No, City, Postal Code, Country"></textarea>
+                    </div>
+                    <button type="submit" class="checkout-btn">Place Order Now</button>
                 </form>
             </div>
 
@@ -332,12 +409,87 @@
     </footer>
 
     <script>
+        let products = JSON.parse(localStorage.getItem('jannat_custom_store')) || [];
         let cart = [];
 
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            if (products.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color:#777; font-family: sans-serif;">Store is currently empty. Select a photo or video above to add your dresses.</p>';
+                return;
+            }
+
+            products.forEach((p, index) => {
+                let mediaTag = p.type === 'video'
+                    ? `<video src="${p.media}" class="product-media" controls muted playsinline></video>`
+                    : `<img src="${p.media}" alt="${p.title}" class="product-media">`;
+
+                grid.innerHTML += `
+                    <div class="product-card">
+                        ${mediaTag}
+                        <div class="product-info">
+                            <div>
+                                <h3 class="product-title">${p.title}</h3>
+                                <p class="product-desc">${p.desc}</p>
+                                <div class="product-price">€${Number(p.price).toFixed(2)}</div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn-cart" onclick="addToCart('${p.title.replace(/'/g, "\\'")}', ${p.price})">Add to Cart</button>
+                                <button class="delete-btn" onclick="deleteProduct(${index})">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function uploadProduct() {
+            const title = document.getElementById('pTitle').value.trim();
+            const desc = document.getElementById('pDesc').value.trim();
+            const price = document.getElementById('pPrice').value.trim();
+            const fileInput = document.getElementById('pFile');
+            const file = fileInput.files[0];
+
+            if (!title || !price || !file) {
+                alert('Please enter Dress Name, Price in Euro, and select a Photo or Video file.');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const mediaData = e.target.result;
+                const mediaType = file.type.startsWith('video') ? 'video' : 'image';
+
+                try {
+                    products.push({ title, desc, price, media: mediaData, type: mediaType });
+                    localStorage.setItem('jannat_custom_store', JSON.stringify(products));
+
+                    document.getElementById('pTitle').value = '';
+                    document.getElementById('pDesc').value = '';
+                    document.getElementById('pPrice').value = '';
+                    fileInput.value = '';
+
+                    renderProducts();
+                } catch (err) {
+                    alert('File size is too large for browser storage. Please choose a smaller photo or short compressed video.');
+                    products.pop();
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function deleteProduct(index) {
+            products.splice(index, 1);
+            localStorage.setItem('jannat_custom_store', JSON.stringify(products));
+            renderProducts();
+        }
+
         function addToCart(title, price) {
-            cart.push({ title, price });
+            cart.push({ title, price: Number(price) });
             document.getElementById('cartCount').innerText = cart.length;
-            alert(title + ' added to cart!');
+            alert(title + ' added to cart.');
         }
 
         function toggleCart() {
@@ -351,8 +503,8 @@
             list.innerHTML = '';
             let total = 0;
 
-            if(cart.length === 0) {
-                list.innerHTML = '<p>Your cart is empty.</p>';
+            if (cart.length === 0) {
+                list.innerHTML = '<p style="font-family: sans-serif;">Your cart is empty.</p>';
                 document.getElementById('proceedBtn').style.display = 'none';
                 document.getElementById('checkoutFormSection').style.display = 'none';
                 document.getElementById('cartTotal').innerText = 'Total: €0.00';
@@ -379,27 +531,18 @@
             document.getElementById('proceedBtn').style.display = 'none';
         }
 
-        function submitOrder(event) {
-            event.preventDefault();
-            const name = document.getElementById('custName').value;
-            const email = document.getElementById('custEmail').value;
-            const address = document.getElementById('custAddress').value;
-
-            let orderSummary = "New Order Received from Jannat Collection Boutique!\n\nCustomer Name: " + name + "\nEmail: " + email + "\nAddress: " + address + "\n\nItems Ordered:\n";
+        function prepareOrderData() {
+            let summary = '';
             let total = 0;
             cart.forEach(item => {
-                orderSummary += "- " + item.title + " (€" + item.price.toFixed(2) + ")\n";
+                summary += `${item.title} - €${item.price.toFixed(2)} | `;
                 total += item.price;
             });
-            orderSummary += "\nTotal Order Amount: €" + total.toFixed(2);
-
-            window.location.href = `mailto:mujahidfaiza238@gmail.com?subject=New Order from Jannat Boutique&body=` + encodeURIComponent(orderSummary);
-            
-            alert('Order placed successfully! Opening your mail client.');
-            cart = [];
-            document.getElementById('cartCount').innerText = 0;
-            toggleCart();
+            summary += `TOTAL AMOUNT: €${total.toFixed(2)}`;
+            document.getElementById('hiddenOrderDetails').value = summary;
         }
+
+        renderProducts();
     </script>
 </body>
 </html>
